@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* transparente opt-in */(function(){if(/[?&]transparent=(1|true)(?:&|$)/.test(location.search))document.documentElement.classList.add("transp");})();</script>
 <script>(function(){var q=location.search,h=document.documentElement;if(/[?&]dock=1(?:&|$)/.test(q))h.classList.add('dock');if(/[?&]kiosk=(1|true)(?:&|$)/.test(q))h.classList.add('kiosk');if(/[?&]embed=1(?:&|$)/.test(q))h.classList.add('embed');var pj=/[?&]personaje=([a-z0-9-]{1,24})(?:&|$)/i.exec(q);if(pj)h.setAttribute('data-personaje',pj[1].toLowerCase());})();</script>
 <link rel="stylesheet" href="/assets/da-dock.css?v=ad04e1d819">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
@@ -257,6 +258,13 @@
   html[data-personaje="creativo"] .cuerpo-relleno,html[data-personaje="creativo"] #brazos ellipse{fill:#e2c5ff}
   html[data-personaje="creativo"] .cuerpo-borde{fill:#72469e}
 
+
+  /* Fondo transparente opt-in (?transparent=1 · Carlos, 13-dic-2026): solo la nube/cara, sin caja ni degradado, para ponerla encima de otro escenario (p. ej. el videoclip del Win95).
+     Sin el parámetro no cambia nada. Ver tests/transparente.test.mjs. */
+  html.transp, html.transp body{background:transparent !important; background-image:none !important; color-scheme:normal}
+  html.transp #stage::before, html.transp #stage::after, html.transp body::before, html.transp body::after{display:none !important}
+  html.transp #daTop, html.transp .da-layer, html.transp #evo, html.transp .top, html.transp .console{display:none !important}
+  html.transp #stage{inset:0 !important; background:transparent !important}
 </style>
 <!-- da-shell: metaestilo AdmiraNeXT · interfaz cuadrática -->
 <meta name="admiranext-version" content="v.18.10.2026.r1.10:21">
