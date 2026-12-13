@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* transparente opt-in */(function(){if(/[?&]transparent=(1|true)(?:&|$)/.test(location.search))document.documentElement.classList.add("transp");})();</script>
   <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,6 +33,13 @@
   .meta{display:flex; gap:8px; justify-content:center} .meta select{background:rgba(6,12,20,.6); color:var(--muted); border:1px solid var(--line); border-radius:9px; padding:6px 10px; font-size:.72rem; font-family:inherit; max-width:62vw}
   .status{font-size:.72rem; color:var(--muted); min-height:15px; text-align:center}
   .status.warn{color:var(--warn)} .status.err{color:var(--err)}
+
+  /* Fondo transparente opt-in (?transparent=1 · Carlos, 13-dic-2026): solo la nube/cara, sin caja ni degradado, para ponerla encima de otro escenario (p. ej. el videoclip del Win95).
+     Sin el parámetro no cambia nada. Ver tests/transparente.test.mjs. */
+  html.transp, html.transp body{background:transparent !important; background-image:none !important; color-scheme:normal}
+  html.transp #stage::before, html.transp #stage::after, html.transp body::before, html.transp body::after{display:none !important}
+  html.transp #daTop, html.transp .da-layer, html.transp #evo, html.transp .top, html.transp .console{display:none !important}
+  html.transp #stage{inset:0 !important; background:transparent !important}
 </style>
 <!-- da-shell: metaestilo AdmiraNeXT · interfaz cuadrática -->
 <meta name="admiranext-version" content="v.07.10.2026.r14.11:05">
